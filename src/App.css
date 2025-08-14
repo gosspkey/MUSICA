@@ -1,38 +1,79 @@
 .App {
+  padding: 2rem;
   text-align: center;
+
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.album-list {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px , 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.album {
+  background: #c2185b;
+  border-radius: 22px;
+  box-shadow: 20px 8px rgba(0,0,0,0.08);
+  padding: 1rem;
+  transition: box-shadow 1.5s;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.album:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.album-cover {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.album h2 {
+  font-size: 1.1rem;
+  margin: 0.5rem 0 0.2rem 0;
+  color: #ffffff;
+}
+
+.album h3 {
+  font-size: 1rem;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Flip card styles */
+.album-flip {
+  perspective: 1000px;
+}
+
+.album-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  transition: transform 1.5s;
+  transform-style: preserve-3d;
+}
+
+.album-flip:hover .album-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.album-flip-front, .album-flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+}
+
+.album-flip-back {
+  background: #7b1fa2;
+  color: #fff;
+  transform: rotateY(180deg);
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  align-items: center;
 }
